@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Employee Attrition Prediction — People Retention Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/hr.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">HR</div>
+        <div>
+          <h1>Employee Attrition Prediction</h1>
+          <p>Class-Balanced LogisticRegression on 1,470 IBM HR Records · Retention Simulator · 3D Attrition Risk Space</p>
+        </div>
+      </div>
+      <button id="themeBtn" type="button">Theme</button>
+    </header>
+
+    <section class="kpi-grid">
+      <article class="kpi-card">
+        <div class="kpi-label">IBM HR Employees</div>
+        <div class="kpi-val" id="kpiEmp">—</div>
+        <div class="kpi-sub">ibm-hr-analytics-attrition-dataset</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Observed Attrition</div>
+        <div class="kpi-val" id="kpiRate">—</div>
+        <div class="kpi-sub">Voluntary departures</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Held-Out ROC-AUC</div>
+        <div class="kpi-val" id="kpiAuc">—</div>
+        <div class="kpi-sub" id="kpiRec">Stratified 20% test split</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">OverTime Attrition</div>
+        <div class="kpi-val" id="kpiOt">—</div>
+        <div class="kpi-sub" id="kpiNoOt">Yes vs No overtime</div>
+      </article>
+    </section>
+
+    <main class="main-grid">
+      <section class="panel">
+        <div class="panel-head"><h2 class="panel-title">What-If Retention Simulator</h2></div>
+        <form id="simForm">
+          <div class="form-grid">
+            <label>Age <input id="age" type="number" value="28" min="18" max="65"></label>
+            <label>Monthly Income ($) <input id="inc" type="number" value="3200" min="1000" max="20000"></label>
+            <label>Years at Company <input id="yrs" type="number" value="1" min="0" max="40"></label>
+            <label>Job Satisfaction (1–4) <input id="sat" type="number" value="2" min="1" max="4"></label>
+            <label>Work-Life Balance (1–4) <input id="wlb" type="number" value="2" min="1" max="4"></label>
+            <label>OverTime
+              <select id="ot"><option value="Yes">Yes</option><option value="No">No</option></select>
+            </label>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;margin-top:12px">Simulate Attrition Risk</button>
+        </form>
+        <div class="risk-box" id="riskOut">Running simulation…</div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2 class="panel-title">3D Attrition Risk Space (Tenure × Income × Risk)</h2></div>
+        <div class="three-stage" id="hr3d">
+          <div class="three-hud">
+            <span id="hover3d">Drag to orbit · Scroll to zoom</span>
+            <span>Three.js WebGL</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="panel">
+      <div class="panel-head"><h2 class="panel-title">Attrition Rate by Job Role</h2></div>
+      <div class="chart-box"><canvas id="roleChart"></canvas></div>
+    </section>
+  </div>
+
+  <script type="module" src="/static/js/hr.js"></script>
+</body>
+</html>

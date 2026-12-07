@@ -1,0 +1,70 @@
+{
+  "total_employees": 1470,
+  "attrition_rate": 0.1612,
+  "roc_auc": 0.8037,
+  "recall": 0.6383,
+  "accuracy": 0.7585,
+  "f1": 0.458,
+  "overtime_rates": {
+    "No": 0.1044,
+    "Yes": 0.3053
+  },
+  "dept_rates": {
+    "Human Resources": 0.1905,
+    "Research & Development": 0.1384,
+    "Sales": 0.2063
+  },
+  "role_rates": {
+    "Sales Representative": 0.3976,
+    "Laboratory Technician": 0.2394,
+    "Human Resources": 0.2308,
+    "Sales Executive": 0.1748,
+    "Research Scientist": 0.161,
+    "Manufacturing Director": 0.069,
+    "Healthcare Representative": 0.0687,
+    "Manager": 0.049,
+    "Research Director": 0.025
+  },
+  "top_drivers": [
+    {
+      "feature": "JobRole_Research Director",
+      "coef": -1.406
+    },
+    {
+      "feature": "JobRole_Laboratory Technician",
+      "coef": 1.178
+    },
+    {
+      "feature": "JobRole_Sales Representative",
+      "coef": 1.106
+    },
+    {
+      "feature": "BusinessTravel_Non-Travel",
+      "coef": -0.988
+    },
+    {
+      "feature": "OverTime_No",
+      "coef": -0.869
+    },
+    {
+      "feature": "BusinessTravel_Travel_Frequently",
+      "coef": 0.807
+    },
+    {
+      "feature": "OverTime_Yes",
+      "coef": 0.789
+    },
+    {
+      "feature": "EducationField_Other",
+      "coef": -0.778
+    },
+    {
+      "feature": "EducationField_Human Resources",
+      "coef": 0.735
+    },
+    {
+      "feature": "JobRole_Healthcare Representative",
+      "coef": -0.677
+    }
+  ]
+}
